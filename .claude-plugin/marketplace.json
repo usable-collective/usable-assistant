@@ -1,0 +1,20 @@
+{
+  "name": "usable-assistant",
+  "description": "Usable Assistant plugins for New Zealand accountants and business owners.",
+  "owner": {
+    "name": "Usable",
+    "url": "https://gousable.com"
+  },
+  "plugins": [
+    {
+      "name": "usable-advisors-nz",
+      "source": "./plugins/usable-advisors-nz",
+      "description": "New Zealand accounting skills for accountants: GST returns and which clients need GST attention, income and provisional tax, FBT, payroll, IRD letters, coding reviews, year end, client letters and client queries. With Usable connected, they read your clients' figures."
+    },
+    {
+      "name": "usable-business-nz",
+      "source": "./plugins/usable-business-nz",
+      "description": "New Zealand money skills for business owners: how the business is doing this week, the GST you are heading for, how much to keep aside for tax, where the money went, and what your accountant needs from you. With Usable connected, they read your own figures."
+    }
+  ]
+}
