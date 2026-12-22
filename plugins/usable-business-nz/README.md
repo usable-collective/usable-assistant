@@ -16,11 +16,11 @@ in New Zealand, made by [Usable](https://gousable.com).
 
 | Skill | What it does | Reads | Version |
 | --- | --- | --- | --- |
-| `accountant-questions` | What your accountant needs from you: unexplained payments, as quick questions. | Usable, when connected | 0.2, draft |
+| `accountant-questions` | What your accountant needs from you: unexplained payments, as quick questions. | Usable, when connected | 0.3, draft |
 | `bank-statement-summary` | Totals a pasted bank export: money in and out by month, and the biggest payees. | What you give it | 0.1, draft |
 | `gst-ahead` | What GST you're heading for this period, when it's due, and whether any is overdue. | Usable, when connected | 0.3, draft |
-| `money-this-week` | How the business is doing: what you can use, money in and out this week, what's due. | Usable, when connected | 0.2, draft |
-| `spending-check` | Where the money went: biggest payees and costs, what changed, likely subscriptions. | Usable, when connected | 0.2, draft |
+| `money-this-week` | How the business is doing: what you can use, money in and out this week, what's due. | Usable, when connected | 0.3, draft |
+| `spending-check` | Where the money went: biggest payees and costs, what changed, likely subscriptions. | Usable, when connected | 0.3, draft |
 | `tax-set-aside` | How much to keep aside for tax: the GST and income tax Usable shows owed or building. | Usable, when connected | 0.3, draft |
 
 ## What it reads and sends

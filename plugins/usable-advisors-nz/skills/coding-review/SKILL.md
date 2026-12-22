@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -51,7 +51,7 @@ Use the first source you can reach, and say which one each figure came from.
 - **The accountant decides.** You prepare and check work. Nothing you write is tax advice to their
   client.
 
-# Skill: coding-review 0.2, status draft
+# Skill: coding-review 0.3, status draft
 
 # Coding review
 
@@ -111,6 +111,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
            if not batch['has_more'] or page == pages:
                return rows, batch['has_more']
            page += 1
+   BANK = ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN')  # a bank-fed account, card or loan
    eid = (await entities_find(search='Acme'))['items'][0]['id']
    span = {'entity_id': eid, 'datetime_from': '2026-03-31T10:00:00Z', 'datetime_to': '2026-06-30T10:59:59Z'}
    (accounts, _), taxes, (lines, more), (uncoded, _) = await asyncio.gather(
@@ -125,7 +126,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
    for tid, ls in txns.items():
        if any(l['match_report_id'] or (l['account_code'] or '').endswith('-IRD') for l in ls):
            continue  # a settlement with Inland Revenue, not a coding
-       money = [l for l in ls if l['account_code'] == 'F-BANK'] or [l for l in ls if l['account_code'] == 'F-FUNDS-OWNER']
+       money = [l for l in ls if l['account_code'] in BANK] or [l for l in ls if l['account_code'] == 'L-OWNER-FUNDS-IN']
        moved = round(sum(l['amount'] for l in money), 2)  # negative is money out
        for l in ls:
            if l in money or l['tax_code'] == 'GST-COMP':

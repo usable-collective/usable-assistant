@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -49,7 +49,7 @@ metadata:
 - **Their data stays here.** Never paste it into another website, tool or search, and never send it
   to gousable.com: fetching a skill sends nothing about the business.
 
-# Skill: spending-check 0.2, status draft
+# Skill: spending-check 0.3, status draft
 
 # Spending check
 
@@ -111,7 +111,7 @@ span = {'entity_id': eid, 'datetime_from': f'{first - timedelta(days=1)}T11:00:0
 kind = {a['id']: a['classification'] for a in accounts}
 money = {l['id'] for l in out}
 moved = {l['transaction_id'] for l in lines  # moves between their own accounts
-         if l['account_code'] == 'F-BANK-TRANSFER' or (l['account_code'] == 'F-BANK' and l['amount'] > 0)}
+         if l['account_code'] == 'A-BANK-TRANSFER' or (l['account_code'] in ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN') and l['amount'] > 0)}
 went = {}  # each payment's other lines, GST aside: the accounts the money went to
 for l in lines:
     if l['id'] not in money and l['tax_code'] != 'GST-COMP':
@@ -177,9 +177,10 @@ Usable connected this comes worked out.
   left out. Money that came back is not netted off. `change` is `out_now` less `out_before`. A
   month missing from `by_month` had no payments read: if the bank feed was not connected then,
   say so rather than calling it nothing.
-- **Accounts** carry their kind: `EXPENSE` is spending, `FLOAT` is tax paid to Inland Revenue
-  (and `Owner - Funds`, money paid to the owners), `LIABILITY` a loan repaid, `ASSET` something
-  bought to keep. Use plain words ("wages", "paid to you"), never an account code.
+- **Accounts** carry their kind: `EXPENSE` is spending, `ASSET` something bought to keep, and
+  `LIABILITY` money owed and now paid: tax to Inland Revenue (the `Tax - …` accounts), money paid
+  to the owners (`Owner Drawings`), or a loan repaid. Use plain words ("wages", "paid to you"),
+  never an account code.
 - In `changes`, nothing before means new and nothing now means stopped or not out yet.
   `recurring` was paid once in every month read, within 10% each time: a likely subscription, so
   say "looks like". `(not read)` is money whose other lines were not read; mention it if large.

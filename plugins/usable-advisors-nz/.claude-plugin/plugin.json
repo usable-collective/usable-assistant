@@ -1,7 +1,7 @@
 {
   "name": "usable-advisors-nz",
   "displayName": "Usable Assistant for accountants (New Zealand)",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "New Zealand accounting skills for accountants: GST returns and which clients need GST attention, income and provisional tax, FBT, payroll, IRD letters, coding reviews, year end, client letters and client queries. With Usable connected, they read your clients' figures.",
   "author": {
     "name": "Usable",

@@ -19,12 +19,12 @@ in New Zealand, made by [Usable](https://gousable.com).
 | `cash-position-brief` | One client's Usable Balance, tax owed and next GST due, briefed for a client call. | Usable, when connected | 0.2, draft |
 | `client-docs-request` | A tick-box list of records to ask a client for, with a plain covering note. | What you give it | 0.1, draft |
 | `client-letter` | Engagement, annual accounts, reporting and records-reminder letters in the firm's tone. | What you give it | 0.1, draft |
-| `client-queries` | Drafts plain-English questions for a client about unexplained transactions. | Usable, when connected | 0.2, draft |
-| `coding-review` | Finds miscoded and uncoded transactions and proposes the recode, plus rules to add. | Usable, when connected | 0.2, draft |
+| `client-queries` | Drafts plain-English questions for a client about unexplained transactions. | Usable, when connected | 0.3, draft |
+| `coding-review` | Finds miscoded and uncoded transactions and proposes the recode, plus rules to add. | Usable, when connected | 0.3, draft |
 | `fbt-calculator` | FBT for a quarter or year from the benefits you list, with the working and due date. | What you give it | 0.2, draft |
 | `fyi-reader` | Reads a client's documents, jobs and details from FYI, read-only, in your browser. | Pages you are signed in to | 0.1, draft |
 | `group-tax-summary` | GST, income tax and other IRD balances across a group of businesses, with totals. | Usable, when connected | 0.2, draft |
-| `gst-return-review` | Checks one client's GST return: GST mismatches, changes since filing, the IRD payment. | Usable, when connected | 0.2, draft |
+| `gst-return-review` | Checks one client's GST return: GST mismatches, changes since filing, the IRD payment. | Usable, when connected | 0.3, draft |
 | `income-tax-check` | Works an IR3 or IR4 through to residual income tax, beside what IRD holds. | Usable, when connected | 0.2, draft |
 | `ird-letter-triage` | What an IRD letter or myIR message wants, by when, and what to do next. | What you give it | 0.1, draft |
 | `payroll-review` | Recheck a period's PAYE, KiwiSaver, ESCT and student loan, and reconcile to IRD. | What you give it | 0.1, draft |

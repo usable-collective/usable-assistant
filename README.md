@@ -6,8 +6,8 @@ through Usable when you connect it.
 
 | Plugin | Install name | Version |
 | --- | --- | --- |
-| [Usable Assistant for accountants (New Zealand)](plugins/usable-advisors-nz) | `usable-advisors-nz` | 0.5.0 |
-| [Usable Assistant for business owners (New Zealand)](plugins/usable-business-nz) | `usable-business-nz` | 0.5.0 |
+| [Usable Assistant for accountants (New Zealand)](plugins/usable-advisors-nz) | `usable-advisors-nz` | 0.5.1 |
+| [Usable Assistant for business owners (New Zealand)](plugins/usable-business-nz) | `usable-business-nz` | 0.5.1 |
 
 ## Install in Claude
 

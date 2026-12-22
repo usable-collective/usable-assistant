@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -51,7 +51,7 @@ Use the first source you can reach, and say which one each figure came from.
 - **The accountant decides.** You prepare and check work. Nothing you write is tax advice to their
   client.
 
-# Skill: gst-return-review 0.2, status draft
+# Skill: gst-return-review 0.3, status draft
 
 # GST return review
 
@@ -98,6 +98,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
    def nz_day(instant):  # Usable keeps a day as its NZ midnight, 11:00 or 12:00 UTC the day before
        t = datetime.fromisoformat(instant) + timedelta(hours=13) if instant else None
        return f"{t.day} {t.strftime('%b %Y')}" if t else None
+   BANK = ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN')  # a bank-fed account, card or loan
    eid = (await entities_find(search='Acme'))['items'][0]['id']
    r = max((await gst_returns_find(entity_id=eid))['items'], key=lambda x: x['datetime_to'])
    detail, diff, paid = await asyncio.gather(
@@ -123,8 +124,8 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
    for l in lines:
        t = txns.setdefault(l['transaction_id'], {'rated': False, 'component': False, 'bank': 0.0, 'ird': False})
        t['rated'] = t['rated'] or 0 < (l['tax_rate'] or 0) < 1  # a rate a sale or purchase carries
-       t['component'] = t['component'] or (l['tax_code'] == 'GST-COMP' and l['account_code'] == 'F-TAXGST')
-       t['bank'] += abs(l['amount']) if l['account_code'] == 'F-BANK' else 0
+       t['component'] = t['component'] or (l['tax_code'] == 'GST-COMP' and l['account_code'] == 'L-TAX-GST')
+       t['bank'] += abs(l['amount']) if l['account_code'] in BANK else 0
        t['ird'] = t['ird'] or bool(l['match_report_id']) or (l['account_code'] or '').endswith('-IRD')
    gst = [(not t['rated'], t['bank'], tid) for tid, t in txns.items() if (t['rated'] or t['component']) and not t['ird']]
    {'return': {k: r[k] for k in ('id', 'name', 'status', 'datetime_from', 'datetime_to', 'datetime_due', 'sales', 'expenses', 'result')},
@@ -135,7 +136,8 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
    ```
 
 3. Read `gst_check` on the transactions in `check`: first the ones with a GST line but no rate
-   to attribute it to, then the largest. Run a second `execute` with `nz_day` defined as above:
+   to attribute it to, then the largest. Run a second `execute` with `nz_day` and `BANK` defined
+   as above:
 
    ```python
    import asyncio
@@ -147,7 +149,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
            found.append({'txn': t['id'], 'day': nz_day(t['datetime']), 'payee': t['counterparty'] or t['desc'],
                          'gst_line': g['amount_gst_component'], 'from_tax_code': g['amount_gst_from_tax_code'],
                          'at_stake': round(abs(g['amount_gst_component'] - g['amount_gst_from_tax_code']), 2),
-                         'lines': [(l['id'], l['account_name'], l['tax_code']) for l in t['lines'] if l['tax_code'] != 'GST-COMP' and l['account_code'] != 'F-BANK']})
+                         'lines': [(l['id'], l['account_name'], l['tax_code']) for l in t['lines'] if l['tax_code'] != 'GST-COMP' and l['account_code'] not in BANK]})
    sorted(found, key=lambda f: -f['at_stake'])
    ```
 
@@ -183,9 +185,10 @@ python3 scripts/gst_line_check.py lines.csv
   python3 scripts/correction_route.py --difference 1450.00 --output-tax 92000.00
   ```
 
-- **Paid:** bank lines (`F-BANK` in `payments`) are the money that moved: negative paid, positive
-  refunded. Compare their total with `result.total` and `result.action`, and the date with
-  `datetime_due`. Lines on accounts other than the bank and GST (`F-TAXGST…`) are interest or
+- **Paid:** bank lines (`A-BANK`, or a card's `L-BANK-CREDIT-CARD`, in `payments`) are the money
+  that moved: negative paid, positive refunded. Compare their total with `result.total` and
+  `result.action`, and the date with `datetime_due`. Lines on accounts other than the bank and
+  GST (`L-TAX-GST…`) are interest or
   penalties Inland Revenue charged. No bank line means Usable has matched no payment, not that
   none was made.
 - To quote a box, read `boxes`: each key ends in the IRD box number.

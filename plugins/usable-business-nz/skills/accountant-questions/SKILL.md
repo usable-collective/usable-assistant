@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -49,7 +49,7 @@ metadata:
 - **Their data stays here.** Never paste it into another website, tool or search, and never send it
   to gousable.com: fetching a skill sends nothing about the business.
 
-# Skill: accountant-questions 0.2, status draft
+# Skill: accountant-questions 0.3, status draft
 
 # Accountant questions
 
@@ -93,6 +93,7 @@ def payee(desc):  # one key per payee: its first real word, two if that one is s
     return ' '.join(words[:2] if words and len(words[0]) <= 3 else words[:1])
 def back(d, n):  # the first day of the month n months before d's
     return date(d.year + (d.month - 1 - n) // 12, (d.month - 1 - n) % 12 + 1, 1)
+BANK = ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN')  # a bank-fed account, card or loan
 
 eid = (await entities_find())['items'][0]['id']
 today = (datetime.now(timezone.utc) + NZ).date()
@@ -112,7 +113,7 @@ txns = {}
 for l in lines:
     t = txns.setdefault(l['transaction_id'], {'when': l['datetime'], 'desc': l['desc'], 'money': None, 'ird': False})
     t['ird'] = t['ird'] or bool(l['match_report_id']) or (l['account_code'] or '').endswith('-IRD')
-    if l['account_code'] == 'F-BANK' or (l['account_code'] == 'F-FUNDS-OWNER' and t['money'] is None):
+    if l['account_code'] in BANK or (l['account_code'] == 'L-OWNER-FUNDS-IN' and t['money'] is None):
         t['money'] = l['amount']  # the bank line, else the owner who paid: negative is money out
 groups = {}
 for tid, t in txns.items():

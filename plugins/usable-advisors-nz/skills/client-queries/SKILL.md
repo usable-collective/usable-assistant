@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -51,7 +51,7 @@ Use the first source you can reach, and say which one each figure came from.
 - **The accountant decides.** You prepare and check work. Nothing you write is tax advice to their
   client.
 
-# Skill: client-queries 0.2, status draft
+# Skill: client-queries 0.3, status draft
 
 # Client queries
 
@@ -111,6 +111,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
        words = [w for w in re.sub(r'[^a-z ]+', ' ', (desc or '').lower()).split() if len(w) > 1 and w not in NOISE]
        return ' '.join(words[:2] if words and len(words[0]) <= 3 else words[:1])
 
+   BANK = ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN')  # a bank-fed account, card or loan
    eid = (await entities_find(search='Acme'))['items'][0]['id']
    span = {'entity_id': eid, 'datetime_from': '2025-03-31T10:00:00Z', 'datetime_to': '2026-03-31T10:59:59Z'}
    lines, page = [], 1
@@ -124,7 +125,7 @@ If Usable's MCP server is connected, follow [references/usable-mcp.md](reference
    for l in lines:
        t = txns.setdefault(l['transaction_id'], {'when': l['datetime'], 'desc': l['desc'], 'money': None, 'ird': False})
        t['ird'] = t['ird'] or bool(l['match_report_id']) or (l['account_code'] or '').endswith('-IRD')
-       if l['account_code'] == 'F-BANK' or (l['account_code'] == 'F-FUNDS-OWNER' and t['money'] is None):
+       if l['account_code'] in BANK or (l['account_code'] == 'L-OWNER-FUNDS-IN' and t['money'] is None):
            t['money'] = l['amount']  # the bank line, else the owner who paid: negative is money out
    groups = {}
    for tid, t in txns.items():

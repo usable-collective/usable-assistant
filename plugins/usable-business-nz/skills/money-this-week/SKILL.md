@@ -9,7 +9,7 @@ metadata:
   usable-backing: connected
   usable-status: draft
   usable-shared: usable-mcp.md
-  usable-version: '0.2'
+  usable-version: '0.3'
 ---
 
 # Rules for every Usable Assistant skill
@@ -49,7 +49,7 @@ metadata:
 - **Their data stays here.** Never paste it into another website, tool or search, and never send it
   to gousable.com: fetching a skill sends nothing about the business.
 
-# Skill: money-this-week 0.2, status draft
+# Skill: money-this-week 0.3, status draft
 
 # Money this week
 
@@ -93,7 +93,7 @@ else:
     for direction in ('IN', 'OUT'):
         for page in range(1, 14):
             got = await transaction_lines_find(entity_id=eid, datetime_from=since.strftime('%Y-%m-%dT%H:%M:%SZ'), direction=direction, page=page, per_page=50)
-            lines += [l for l in got['items'] if l['account_code'] == 'F-BANK']  # not owner's-funds lines
+            lines += [l for l in got['items'] if l['account_code'] in ('A-BANK', 'L-BANK-CREDIT-CARD', 'L-BANK-LOAN')]  # not owner's-funds lines
             if not got['has_more']:
                 break
         more = more or got['has_more']

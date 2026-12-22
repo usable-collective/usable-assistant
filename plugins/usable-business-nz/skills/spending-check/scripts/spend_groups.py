@@ -43,7 +43,7 @@ EXAMPLE = [
             "2026-08|Telephone|EXPENSE": 95.00,
             "2026-08|Repairs|EXPENSE": 308.55,
             "2026-08|Subscriptions|EXPENSE": 75.00,
-            "2026-08|Tax - GST|FLOAT": 521.45,
+            "2026-08|Tax - GST|LIABILITY": 521.45,
         },
     },
     {
